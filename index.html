@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iDR — iPhone Dealer RU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0d2d6e;
+  --navy-d:  #091f50;
+  --navy-l:  #1a4494;
+  --white:   #ffffff;
+  --bg:      #f4f6f9;
+  --border:  #e2e6ee;
+  --text:    #1a1d2e;
+  --muted:   #6b7490;
+  --light:   #eef1f8;
+  --red:     #e03535;
+  --green:   #18a058;
+  --radius:  10px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* ── TOP BAR ──────────────────────────── */
+.topbar {
+  background: var(--navy);
+  color: rgba(255,255,255,.7);
+  font-size: 12px;
+  padding: 7px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar a { color: rgba(255,255,255,.7); text-decoration: none; }
+.topbar a:hover { color: #fff; }
+.topbar-left { display: flex; gap: 20px; }
+.topbar-right { display: flex; gap: 16px; align-items: center; }
+.topbar-sep { color: rgba(255,255,255,.25); }
+
+/* ── HEADER ───────────────────────────── */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 72px;
+  display: flex; align-items: center; gap: 28px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 8px rgba(0,0,0,.06);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-text strong { font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+.logo-text span { display: block; font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: -2px; }
+
+.search-bar {
+  flex: 1; max-width: 520px;
+  position: relative;
+}
+.search-bar input {
+  width: 100%; height: 42px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0 42px 0 16px;
+  font-family: 'Inter', sans-serif; font-size: 14px;
+  color: var(--text); background: var(--bg);
+  outline: none; transition: border-color .2s;
+}
+.search-bar input:focus { border-color: var(--navy); background: #fff; }
+.search-bar input::placeholder { color: var(--muted); }
+.search-bar button {
+  position: absolute; right: 0; top: 0;
+  width: 42px; height: 42px;
+  background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+}
+.search-bar button:hover { color: var(--navy); }
+
+.header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.hbtn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: none; cursor: pointer; color: var(--text);
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+  text-decoration: none; transition: border-color .2s, background .2s;
+  white-space: nowrap;
+}
+.hbtn:hover { border-color: var(--navy); color: var(--navy); background: var(--light); }
+.hbtn svg { flex-shrink: 0; }
+.hbtn-primary {
+  background: var(--navy); border-color: var(--navy); color: #fff;
+}
+.hbtn-primary:hover { background: var(--navy-d); border-color: var(--navy-d); color: #fff; }
+.cart-count {
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── CATEGORY NAV ─────────────────────── */
+.cat-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; gap: 0; overflow-x: auto;
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+.cat-link {
+  display: flex; align-items: center; gap: 7px;
+  padding: 13px 18px;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  text-decoration: none; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  cursor: pointer; border-top: none; border-left: none; border-right: none;
+  background: none;
+}
+.cat-link:hover { color: var(--navy); }
+.cat-link.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+.cat-link .cat-icon { font-size: 16px; }
+
+/* ── PROMO STRIP ──────────────────────── */
+.promo-strip {
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 40px;
+  display: flex; align-items: center; gap: 32px;
+  overflow-x: auto;
+}
+.promo-strip::-webkit-scrollbar { display: none; }
+.promo-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.promo-item svg { color: var(--navy); flex-shrink: 0; }
+.promo-item strong { color: var(--text); font-weight: 600; }
+
+/* ── MAIN LAYOUT ──────────────────────── */
+.main { display: flex; gap: 24px; padding: 28px 40px; align-items: flex-start; }
+
+/* ── SIDEBAR ──────────────────────────── */
+.sidebar { width: 220px; flex-shrink: 0; }
+.sidebar-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 12px;
+}
+.sidebar-title {
+  padding: 14px 16px;
+  font-size: 13px; font-weight: 600; color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-list { padding: 6px 0; }
+.sidebar-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 16px; cursor: pointer;
+  font-size: 13px; color: var(--text);
+  transition: background .15s;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.sidebar-item:hover { background: var(--light); }
+.sidebar-item.active { color: var(--navy); font-weight: 600; background: var(--light); }
+.sidebar-item .s-count { font-size: 11px; color: var(--muted); background: var(--bg); padding: 2px 7px; border-radius: 20px; }
+.sidebar-item.active .s-count { background: var(--navy); color: #fff; }
+
+.price-range { padding: 12px 16px 16px; }
+.price-inputs { display: flex; gap: 8px; margin-bottom: 10px; }
+.price-inputs input {
+  width: 0; flex: 1; height: 34px;
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 0 8px; font-size: 12px;
+  font-family: 'Inter', sans-serif; color: var(--text);
+  outline: none;
+}
+.price-inputs input:focus { border-color: var(--navy); }
+.btn-apply {
+  width: 100%; height: 34px;
+  background: var(--navy); color: #fff; border: none; cursor: pointer;
+  border-radius: 6px; font-size: 12px; font-weight: 600;
+  font-family: 'Inter', sans-serif; transition: background .15s;
+}
+.btn-apply:hover { background: var(--navy-d); }
+
+/* ── CATALOG AREA ─────────────────────── */
+.catalog-area { flex: 1; min-width: 0; }
+
+.cat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cat-header h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+.cat-header .count { font-size: 13px; color: var(--muted); margin-left: 8px; font-weight: 400; }
+.sort-select {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+}
+.sort-select select {
+  height: 34px; border: 1px solid var(--border); border-radius: 6px;
+  padding: 0 10px; font-size: 13px;
+  font-family: 'Inter', sans-serif; color: var(--text);
+  outline: none; cursor: pointer;
+  background: var(--white);
+}
+
+/* ── PRODUCT GRID ─────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: box-shadow .2s, border-color .2s;
+  position: relative;
+}
+.card:hover {
+  box-shadow: 0 4px 20px rgba(13,45,110,.12);
+  border-color: #c0ccdf;
+}
+
+.card-wish {
+  position: absolute; top: 10px; right: 10px;
+  background: none; border: none; cursor: pointer;
+  color: var(--border); font-size: 18px;
+  transition: color .2s; padding: 2px; line-height: 1;
+  z-index: 1;
+}
+.card-wish:hover { color: var(--red); }
+.card-wish.active { color: var(--red); }
+
+.card-badge {
+  position: absolute; top: 10px; left: 10px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
+  padding: 3px 9px; border-radius: 4px;
+  z-index: 1;
+}
+.badge-new { background: var(--navy); color: #fff; }
+.badge-sale { background: var(--red); color: #fff; }
+.badge-hit { background: #f0a500; color: #fff; }
+
+.card-img {
+  background: #fff;
+  padding: 20px 16px 12px;
+  display: flex; align-items: center; justify-content: center;
+  height: 180px;
+  border-bottom: 1px solid var(--border);
+}
+.card-img img {
+  max-height: 140px; max-width: 100%;
+  object-fit: contain;
+  transition: transform .25s;
+}
+.card:hover .card-img img { transform: scale(1.04); }
+
+.card-body {
+  padding: 12px 14px 14px;
+  display: flex; flex-direction: column; gap: 4px; flex: 1;
+}
+.card-cat { font-size: 11px; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: .8px; }
+.card-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-spec { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; flex: 1; }
+
+.card-footer { padding: 0 14px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.price-block { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.price { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; white-space: nowrap; }
+.btn-cart {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  background: var(--navy); color: #fff;
+  border: none; cursor: pointer;
+  padding: 8px 14px; border-radius: 7px;
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s, transform .1s;
+  flex-shrink: 0;
+}
+.btn-cart:hover { background: var(--navy-d); }
+.btn-cart:active { transform: scale(.97); }
+.btn-cart.added { background: var(--green); }
+.btn-cart .btn-txt { display: inline; }
+
+/* ── PAGINATION ───────────────────────── */
+.pagination {
+  display: flex; justify-content: center; align-items: center;
+  gap: 4px; margin-top: 28px;
+}
+.pg-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text);
+  transition: border-color .15s, background .15s;
+}
+.pg-btn:hover { border-color: var(--navy); color: var(--navy); }
+.pg-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pg-btn.arrow { color: var(--muted); }
+
+/* ── FOOTER ───────────────────────────── */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 40px 40px 24px;
+  margin-top: 40px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px; margin-bottom: 32px;
+}
+.footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 10px; max-width: 260px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.footer-col a { display: block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 7px; }
+.footer-col a:hover { color: var(--navy); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 12px; color: var(--muted); }
+
+/* ── MOBILE MENU TOGGLE ───────────────── */
+.mob-menu-btn {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  padding: 6px; color: var(--text); flex-shrink: 0;
+}
+.mob-cart-btn {
+  display: none;
+  align-items: center; justify-content: center;
+  background: var(--navy); color: #fff;
+  border: none; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 8px;
+  flex-shrink: 0; position: relative;
+}
+.mob-cart-btn .cart-badge {
+  position: absolute; top: -5px; right: -5px;
+  background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 700;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.mob-search {
+  display: none;
+  padding: 10px 16px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+.mob-search input {
+  width: 100%; height: 40px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 0 16px;
+  font-family: 'Inter', sans-serif; font-size: 14px;
+  color: var(--text); background: var(--bg); outline: none;
+}
+.mob-search input:focus { border-color: var(--navy); }
+
+/* ── RESPONSIVE: TABLET 1100px ───────── */
+@media (max-width: 1100px) {
+  header { padding: 0 20px; gap: 16px; }
+  .topbar { padding: 7px 20px; }
+  .cat-nav { padding: 0 20px; }
+  .promo-strip { padding: 10px 20px; }
+  .main { padding: 20px; }
+  footer { padding: 32px 20px 20px; }
+
+  .sidebar { width: 190px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+
+  /* Collapse cart button text, show icon only */
+  .btn-cart .btn-txt { display: none; }
+  .btn-cart { padding: 8px 10px; }
+  .btn-cart.added { padding: 8px 10px; }
+
+  .hbtn span:not(.cart-count) { display: none; }
+}
+
+/* ── RESPONSIVE: SMALL TABLET 900px ──── */
+@media (max-width: 900px) {
+  .topbar { display: none; }
+  .promo-strip { gap: 20px; }
+
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ── RESPONSIVE: MOBILE 768px ────────── */
+@media (max-width: 768px) {
+  /* Header: logo + mobile cart only */
+  header {
+    padding: 0 16px; gap: 12px; height: 60px;
+  }
+  .search-bar { display: none; }
+  .header-actions { display: none; }
+  .mob-menu-btn { display: flex; }
+  .mob-cart-btn { display: flex; }
+  .mob-search { display: block; }
+  .logo-text span { display: none; }
+
+  /* Cat nav */
+  .cat-nav { padding: 0 16px; }
+  .cat-link { padding: 12px 14px; font-size: 12px; }
+  .cat-link .cat-icon { display: none; }
+
+  /* Promo: hide on mobile */
+  .promo-strip { display: none; }
+
+  /* Main: no sidebar, full width */
+  .main { padding: 16px; flex-direction: column; gap: 0; }
+  .sidebar { display: none; }
+  .catalog-area { width: 100%; }
+
+  /* Cat header */
+  .cat-header { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .cat-header h1, .cat-header span[style] { font-size: 18px !important; }
+  .sort-select { width: 100%; }
+  .sort-select select { flex: 1; width: 100%; }
+
+  /* Grid: 2 columns */
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  /* Cards */
+  .card-img { height: 148px; padding: 14px 12px 10px; }
+  .card-img img { max-height: 110px; }
+  .card-body { padding: 10px 12px 8px; gap: 3px; }
+  .card-cat { font-size: 10px; }
+  .card-name { font-size: 12px; }
+  .card-spec { font-size: 11px; }
+  .card-footer { padding: 0 12px 12px; }
+  .price { font-size: 15px; }
+  .price-old { font-size: 11px; }
+
+  /* Btn in card: always icon-only on mobile */
+  .btn-cart .btn-txt { display: none; }
+  .btn-cart { padding: 8px 10px; }
+
+  /* Pagination */
+  .pagination { margin-top: 20px; }
+
+  /* Footer */
+  footer { padding: 28px 16px 16px; margin-top: 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* ── RESPONSIVE: SMALL MOBILE 420px ──── */
+@media (max-width: 420px) {
+  .cat-link { padding: 11px 10px; font-size: 11px; }
+  .grid { gap: 8px; }
+  .card-img { height: 130px; }
+  .card-img img { max-height: 96px; }
+  .card-name { font-size: 11.5px; }
+  .price { font-size: 14px; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📦 Доставка по всей России</span>
+    <span class="topbar-sep">|</span>
+    <span>⏱ Курьер за 1 день в Москве и СПб</span>
+    <span class="topbar-sep">|</span>
+    <span>✅ Гарантия 12 месяцев</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#">О магазине</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">Доставка</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">+7 (900) 000-00-00</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-text">
+      <strong>iDR</strong>
+      <span>iPhone Dealer RU</span>
+    </div>
+  </a>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Поиск товаров — iPhone, AirPods, Dyson...">
+    <button>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+  </div>
+
+  <div class="header-actions">
+    <a class="hbtn hbtn-primary" href="#" id="cart-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Корзина</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </div>
+
+  <!-- Mobile: burger + cart -->
+  <button class="mob-menu-btn" aria-label="Меню">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <button class="mob-cart-btn" id="mob-cart-btn" aria-label="Корзина">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span class="cart-badge" id="mob-cart-count" style="display:none">0</span>
+  </button>
+</header>
+
+<!-- MOBILE SEARCH -->
+<div class="mob-search">
+  <input type="text" placeholder="Поиск товаров...">
+</div>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <button class="cat-link active" onclick="setCat('all',this)"><span class="cat-icon">🛍</span> Все товары</button>
+  <button class="cat-link" onclick="setCat('iphone',this)"><span class="cat-icon">📱</span> iPhone</button>
+  <button class="cat-link" onclick="setCat('ipad',this)"><span class="cat-icon">🖥</span> iPad</button>
+  <button class="cat-link" onclick="setCat('airpods',this)"><span class="cat-icon">🎧</span> AirPods</button>
+  <button class="cat-link" onclick="setCat('dyson',this)"><span class="cat-icon">💨</span> Dyson</button>
+  <button class="cat-link" onclick="setCat('ps',this)"><span class="cat-icon">🎮</span> PlayStation</button>
+</div>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  <div class="promo-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <span><strong>Бесплатная доставка</strong> от 5 000 ₽</span>
+  </div>
+  <div class="promo-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span><strong>Официальная гарантия</strong> 12 месяцев</span>
+  </div>
+  <div class="promo-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span><strong>Рассрочка 0%</strong> на любой товар</span>
+  </div>
+  <div class="promo-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    <span><strong>Обмен и возврат</strong> 14 дней</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <div class="sidebar-title">Категории</div>
+      <div class="sidebar-list">
+        <button class="sidebar-item active" onclick="setCatSide('all',this)">Все товары <span class="s-count">15</span></button>
+        <button class="sidebar-item" onclick="setCatSide('iphone',this)">iPhone <span class="s-count">4</span></button>
+        <button class="sidebar-item" onclick="setCatSide('ipad',this)">iPad <span class="s-count">3</span></button>
+        <button class="sidebar-item" onclick="setCatSide('airpods',this)">AirPods <span class="s-count">3</span></button>
+        <button class="sidebar-item" onclick="setCatSide('dyson',this)">Dyson <span class="s-count">3</span></button>
+        <button class="sidebar-item" onclick="setCatSide('ps',this)">PlayStation <span class="s-count">3</span></button>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-title">Цена, ₽</div>
+      <div class="price-range">
+        <div class="price-inputs">
+          <input type="number" placeholder="от" id="pmin">
+          <input type="number" placeholder="до" id="pmax">
+        </div>
+        <button class="btn-apply" onclick="filterByPrice()">Применить</button>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-title">Бренд</div>
+      <div class="sidebar-list">
+        <button class="sidebar-item">Apple <span class="s-count">10</span></button>
+        <button class="sidebar-item">Dyson <span class="s-count">3</span></button>
+        <button class="sidebar-item">Sony <span class="s-count">3</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CATALOG AREA -->
+  <div class="catalog-area">
+    <div class="cat-header">
+      <div>
+        <span style="font-size:20px;font-weight:700;" id="cat-title">Все товары</span>
+        <span class="count" id="cat-count">15 товаров</span>
+      </div>
+      <div class="sort-select">
+        Сортировка:
+        <select>
+          <option>По популярности</option>
+          <option>По цене: дешевле</option>
+          <option>По цене: дороже</option>
+          <option>Новинки</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- iPhone 17 -->
+      <div class="card" data-cat="iphone" data-price="99990">
+        <span class="badge-new card-badge">Новинка</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone16-black-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>📱</div>'" alt="iPhone 17">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPhone</div>
+          <div class="card-name">iPhone 17 — 128 ГБ</div>
+          <div class="card-spec">Чип A19 · Camera Control · Dynamic Island · iOS 19</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">99 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPhone 16 Pro -->
+      <div class="card" data-cat="iphone" data-price="89990">
+        <span class="badge-hit card-badge">Хит</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone16pro-black-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>📱</div>'" alt="iPhone 16 Pro">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPhone</div>
+          <div class="card-name">iPhone 16 Pro — 256 ГБ</div>
+          <div class="card-spec">Titanium · A18 Pro · ProRes 4K 120fps · 48 МП</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">89 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPhone 16 -->
+      <div class="card" data-cat="iphone" data-price="59990">
+        <span class="badge-sale card-badge">−28%</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone16-pink-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>📱</div>'" alt="iPhone 16">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPhone</div>
+          <div class="card-name">iPhone 16 — 128 ГБ</div>
+          <div class="card-spec">Чип A18 · 6.1" Super Retina XDR · Camera Control</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price-old">82 990 ₽</span>
+            <span class="price" style="color:var(--red)">59 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPhone 16 Plus -->
+      <div class="card" data-cat="iphone" data-price="69990">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone16plus-teal-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>📱</div>'" alt="iPhone 16 Plus">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPhone</div>
+          <div class="card-name">iPhone 16 Plus — 256 ГБ</div>
+          <div class="card-spec">6.7" · A18 · Аккумулятор 27 ч · USB-C</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">69 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPad Pro -->
+      <div class="card" data-cat="ipad" data-price="89990">
+        <span class="badge-new card-badge">Pro M4</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-13-select-wifi-spacegray-202405?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🖥</div>'" alt="iPad Pro">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPad</div>
+          <div class="card-name">iPad Pro 11" M4 — 256 ГБ</div>
+          <div class="card-spec">OLED Tandem · Ultra Retina XDR · 2 КП · M4</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">89 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPad Air -->
+      <div class="card" data-cat="ipad" data-price="52990">
+        <span class="badge-hit card-badge">Хит</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-wifi-starlight-202203?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🖥</div>'" alt="iPad Air">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPad</div>
+          <div class="card-name">iPad Air M2 — 128 ГБ</div>
+          <div class="card-spec">11" Liquid Retina · M2 · Apple Pencil Pro</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">52 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- iPad 11 -->
+      <div class="card" data-cat="ipad" data-price="38990">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-10th-gen-finish-select-202212-silver-wifi?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🖥</div>'" alt="iPad 11">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">iPad</div>
+          <div class="card-name">iPad 11" (2025) — 64 ГБ</div>
+          <div class="card-spec">10.9" Liquid Retina · A16 · Touch ID · USB-C</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">38 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AirPods Pro 3 -->
+      <div class="card" data-cat="airpods" data-price="17900">
+        <span class="badge-new card-badge">2025</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-pro-2-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🎧</div>'" alt="AirPods Pro 3">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AirPods</div>
+          <div class="card-name">AirPods Pro 3</div>
+          <div class="card-spec">ANC 4× · Пульсометр · 8 ч · H2 · IP57</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">17 900 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AirPods 4 -->
+      <div class="card" data-cat="airpods" data-price="13490">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-4-select-202409?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🎧</div>'" alt="AirPods 4">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AirPods</div>
+          <div class="card-name">AirPods 4</div>
+          <div class="card-spec">Adaptive Audio · Чип H2 · 5 ч · USB-C</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">13 490 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AirPods Max -->
+      <div class="card" data-cat="airpods" data-price="48990">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-max-select-202409-silver?wid=400&hei=480&fmt=png-alpha"
+               onerror="this.outerHTML='<div style=font-size:56px>🎧</div>'" alt="AirPods Max">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">AirPods</div>
+          <div class="card-name">AirPods Max (2024)</div>
+          <div class="card-spec">Over-Ear · ANC · Spatial Audio · H1 × 2 · USB-C</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">48 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dyson V15 -->
+      <div class="card" data-cat="dyson" data-price="47699">
+        <span class="badge-hit card-badge">ТОП</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/394431-01.png?$responsive$&cropPathE=mobile&fit=stretch,1&wid=400"
+               onerror="this.outerHTML='<div style=font-size:56px>🌀</div>'" alt="Dyson V15">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Dyson</div>
+          <div class="card-name">Dyson V15 Detect Absolute</div>
+          <div class="card-spec">Лазер для пыли · 60 мин · 280 Вт · HEPA</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">47 699 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dyson V12 -->
+      <div class="card" data-cat="dyson" data-price="42299">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/368390-01.png?$responsive$&cropPathE=mobile&fit=stretch,1&wid=400"
+               onerror="this.outerHTML='<div style=font-size:56px>🌀</div>'" alt="Dyson V12">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Dyson</div>
+          <div class="card-name">Dyson V12 Detect Slim</div>
+          <div class="card-spec">Лазерная подсветка · 45 мин · 150 Вт · Slim</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">42 299 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dyson Airwrap -->
+      <div class="card" data-cat="dyson" data-price="54990">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/453971-01.png?$responsive$&cropPathE=mobile&fit=stretch,1&wid=400"
+               onerror="this.outerHTML='<div style=font-size:56px>💇</div>'" alt="Dyson Airwrap">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Dyson</div>
+          <div class="card-name">Dyson Airwrap Complete</div>
+          <div class="card-spec">Стайлер 6-в-1 · Без экстремального жара · Coanda</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">54 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PS5 Pro -->
+      <div class="card" data-cat="ps" data-price="65990">
+        <span class="badge-new card-badge">Pro</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-product-thumbnail-01-en-28aug24?$native--t$"
+               onerror="this.outerHTML='<div style=font-size:56px>🎮</div>'" alt="PS5 Pro">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">PlayStation</div>
+          <div class="card-name">PlayStation 5 Pro</div>
+          <div class="card-spec">GPU +45% · 2 ТБ SSD · 8K · PSSR Ray Tracing</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">65 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PS5 Slim -->
+      <div class="card" data-cat="ps" data-price="41500">
+        <span class="badge-hit card-badge">Хит</span>
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-product-thumbnail-01-en-14sep23?$native--t$"
+               onerror="this.outerHTML='<div style=font-size:56px>🎮</div>'" alt="PS5 Slim">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">PlayStation</div>
+          <div class="card-name">PlayStation 5 Slim</div>
+          <div class="card-spec">1 ТБ SSD · 4K 120fps · Дисковод · DualSense</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">41 500 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DualSense -->
+      <div class="card" data-cat="ps" data-price="6990">
+        <button class="card-wish" onclick="toggleWish(this)">♡</button>
+        <div class="card-img">
+          <img src="https://gmedia.playstation.com/is/image/SIEPDC/dualsense-wireless-controller-midnight-black-product-thumbnail-01-en-09sep21?$native--t$"
+               onerror="this.outerHTML='<div style=font-size:56px>🕹</div>'" alt="DualSense">
+        </div>
+        <div class="card-body">
+          <div class="card-cat">PlayStation</div>
+          <div class="card-name">DualSense — Midnight Black</div>
+          <div class="card-spec">Адаптивные триггеры · Тактильная отдача · 12 ч</div>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price">6 990 ₽</span>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="btn-txt">В корзину</span>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end grid -->
+
+    <div class="pagination">
+      <button class="pg-btn arrow">←</button>
+      <button class="pg-btn active">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <button class="pg-btn arrow">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#" style="text-decoration:none">
+        <div class="logo-text">
+          <strong>iDR</strong>
+          <span style="font-size:9px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase">iPhone Dealer RU</span>
+        </div>
+      </a>
+      <p>Официальный реселлер Apple, Dyson и PlayStation. Работаем по всей России с 2019 года. Гарантия, рассрочка, быстрая доставка.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Каталог</h4>
+      <a href="#">iPhone</a>
+      <a href="#">iPad</a>
+      <a href="#">AirPods</a>
+      <a href="#">Dyson</a>
+      <a href="#">PlayStation</a>
+    </div>
+    <div class="footer-col">
+      <h4>Покупателям</h4>
+      <a href="#">Доставка и оплата</a>
+      <a href="#">Рассрочка 0%</a>
+      <a href="#">Гарантия</a>
+      <a href="#">Обмен и возврат</a>
+      <a href="#">Сервисный центр</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="#">Telegram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Instagram</a>
+      <a href="#">+7 (900) 000-00-00</a>
+      <a href="#">info@idr.ru</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 iDR — iPhone Dealer RU</p>
+    <p>Цены актуальны на дату публикации и не являются публичной офертой</p>
+  </div>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addCart(btn) {
+  btn.classList.add('added');
+  const txt = btn.querySelector('.btn-txt');
+  if (txt) txt.textContent = '✓';
+  cartCount++;
+  const c1 = document.getElementById('cart-count');
+  const c2 = document.getElementById('mob-cart-count');
+  if (c1) c1.textContent = cartCount;
+  if (c2) { c2.textContent = cartCount; c2.style.display = 'flex'; }
+  setTimeout(() => {
+    btn.classList.remove('added');
+    if (txt) txt.textContent = 'В корзину';
+  }, 1500);
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+}
+
+function setCat(cat, btn) {
+  document.querySelectorAll('.cat-link').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterByCat(cat);
+}
+
+function setCatSide(cat, btn) {
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cat-link').forEach(b => {
+    const matches = cat === 'all' ? b.textContent.includes('Все') : b.onclick && b.onclick.toString().includes("'"+cat+"'");
+    if (matches) b.classList.add('active'); else b.classList.remove('active');
+  });
+  filterByCat(cat);
+}
+
+function filterByCat(cat) {
+  const cards = document.querySelectorAll('.card');
+  let count = 0;
+  cards.forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.display = show ? 'flex' : 'none';
+    if (show) count++;
+  });
+  const labels = {all:'Все товары', iphone:'iPhone', ipad:'iPad', airpods:'AirPods', dyson:'Dyson', ps:'PlayStation'};
+  document.getElementById('cat-title').textContent = labels[cat] || 'Каталог';
+  document.getElementById('cat-count').textContent = count + ' ' + declOfNum(count);
+}
+
+function filterByPrice() {
+  const mn = parseInt(document.getElementById('pmin').value) || 0;
+  const mx = parseInt(document.getElementById('pmax').value) || Infinity;
+  document.querySelectorAll('.card').forEach(c => {
+    const p = parseInt(c.dataset.price);
+    c.style.display = (p >= mn && p <= mx) ? 'flex' : 'none';
+  });
+}
+
+function declOfNum(n) {
+  if (n % 10 === 1 && n % 100 !== 11) return 'товар';
+  if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return 'товара';
+  return 'товаров';
+}
+</script>
+
+</body>
+</html>
